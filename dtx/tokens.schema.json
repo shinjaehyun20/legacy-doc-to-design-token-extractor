@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DTX 디자인 토큰과 관측 근거",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "mode", "input", "warnings", "color", "typography",
+    "spacing", "radius", "shadow", "breakpoint", "contrast", "component"
+  ],
+  "if": {"properties": {"mode": {"const": "image"}}},
+  "then": {"not": {"required": ["viewport_width"]}},
+  "properties": {
+    "viewport_width": {"type": "integer", "minimum": 1},
+    "schema_version": {"const": "1.0"},
+    "mode": {"enum": ["url", "image"]},
+    "input": {"$ref": "#/$defs/text"},
+    "warnings": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "neutral", "semantic", "accent"],
+      "properties": {
+        "primary": {"$ref": "#/$defs/colors"},
+        "neutral": {"$ref": "#/$defs/colors"},
+        "semantic": {"$ref": "#/$defs/colors"},
+        "accent": {"$ref": "#/$defs/colors"}
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "size", "weight", "line_height"],
+      "properties": {
+        "family": {"$ref": "#/$defs/tokens"},
+        "size": {"$ref": "#/$defs/tokens"},
+        "weight": {"$ref": "#/$defs/tokens"},
+        "line_height": {"$ref": "#/$defs/tokens"}
+      }
+    },
+    "spacing": {"$ref": "#/$defs/tokens"},
+    "radius": {"$ref": "#/$defs/tokens"},
+    "shadow": {"$ref": "#/$defs/tokens"},
+    "breakpoint": {"$ref": "#/$defs/tokens"},
+    "contrast": {"$ref": "#/$defs/tokens"},
+    "component": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/name"},
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {"$ref": "#/$defs/name"},
+        "additionalProperties": {"$ref": "#/$defs/tokens"}
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+    "colors": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {"$ref": "#/$defs/token"},
+          {"properties": {"value": {"pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"}}}
+        ]
+      }
+    },
+    "tokens": {"type": "array", "items": {"$ref": "#/$defs/token"}},
+    "token": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "frequency", "source", "confidence"],
+      "properties": {
+        "value": {"$ref": "#/$defs/text"},
+        "frequency": {"type": "integer", "minimum": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "source": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/source"}
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind", "file"],
+      "properties": {
+        "file": {"$ref": "#/$defs/text"},
+        "count": {"type": "integer", "minimum": 1},
+        "observed_value": {"$ref": "#/$defs/text"}
+      },
+      "oneOf": [
+        {
+          "required": ["line", "selector", "property"],
+          "properties": {
+            "kind": {"const": "css"},
+            "line": {"type": "integer", "minimum": 1},
+            "selector": {"$ref": "#/$defs/text"},
+            "property": {"$ref": "#/$defs/text"}
+          }
+        },
+        {
+          "required": ["box"],
+          "properties": {
+            "kind": {"const": "image"},
+            "box": {
+              "type": "array", "minItems": 4, "maxItems": 4,
+              "items": {"type": "integer", "minimum": 0}
+            }
+          }
+        }
+      ]
+    }
+  }
+}
