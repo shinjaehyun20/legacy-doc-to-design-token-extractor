@@ -1,0 +1,24 @@
+.btn, input[type="text"] {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  height: 32px;
+  box-sizing: border-box;
+}
+
+.btn {
+  color: #222;
+  background-color: #eee;
+  padding: 4px 12px;
+}
+
+.btn-primary {
+  color: white;
+  background-color: rgb(35, 74, 114);
+}
+
+input[type="text"] {
+  padding: 4px 8px;
+  width: 96px;
+}

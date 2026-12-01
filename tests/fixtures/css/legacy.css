@@ -1,0 +1,26 @@
+@charset "UTF-8";
+@import url("base.css");
+
+.masthead, .record {
+  padding: 16px;
+  margin-bottom: 15px;
+}
+
+.masthead {
+  background-color: #234a72;
+  color: white;
+}
+
+.record {
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(20, 38, 56, .16);
+}
+
+.record .status-success {
+  color: #267450;
+  font-weight: 700;
+}
+
+@media screen and (min-width: 768px) {
+  .record { padding: 24px; }
+}
