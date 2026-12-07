@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>기록 열람실</title>
+  <link rel="stylesheet" href="css/legacy.css">
+  <link rel="stylesheet" href="css/controls.css">
+  <style>
+    .archive .record { border-radius: 6px; }
+  </style>
+</head>
+<body class="archive">
+  <header class="masthead">
+    <h1>기록 열람실</h1>
+    <p class="subtitle">도시 기록 보관소</p>
+  </header>
+  <main class="record">
+    <h2>공개 기록</h2>
+    <p class="status-success">열람 가능</p>
+    <p class="description">연도별 공문서와 사진을 검색하세요.</p>
+    <form>
+      <label for="year">연도</label>
+      <input type="text" id="year" value="1998">
+      <button class="btn btn-primary" type="submit">검색</button>
+      <button class="btn" type="reset">초기화</button>
+    </form>
+    <small style="color: rgb(68, 68, 68)">마지막 갱신 · 2004년</small>
+  </main>
+</body>
+</html>

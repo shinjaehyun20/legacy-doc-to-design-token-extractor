@@ -1,0 +1,15 @@
+body {
+  font-family: "Malgun Gothic", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: rgb(244, 244, 244);
+  color: #222;
+  margin: 0;
+}
+
+h1 { font-size: 28px; font-weight: 700; margin: 0; }
+h2 { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+.subtitle, small { font-size: 12px; }
+p { margin: 8px 0; }
+
+.archived-dialog { background-color: #dd00ff; padding: 97px; }
