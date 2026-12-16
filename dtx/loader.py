@@ -210,7 +210,9 @@ def _index_inline_styles(page: Page, data: bytes):
         # Malformed markup can defeat the lexical pass. The DOM still has tag lines.
         return
     for element in elements:
-        lines = parser.by_tag.get((element.tag, element.sourceline, element.get("style")))
+        # libxml2 preserves CRLF in attribute values while the lexical pass indexes LF.
+        value = element.attrib["style"].replace("\r\n", "\n").replace("\r", "\n")
+        lines = parser.by_tag.get((element.tag, element.sourceline, value))
         if lines:
             page.inline_style_lines[element] = lines.popleft()
 
@@ -262,8 +264,9 @@ def load_page(url: str, *, live: bool = False, max_stylesheets: int = DEFAULT_MA
     if max_stylesheets < 0:
         raise ValueError("외부 스타일시트 개수는 0 이상이어야 합니다.")
     url = str(url)
-    if not urlsplit(url).scheme:
-        url = Path(url).resolve().as_uri()
+    path = Path(url)
+    if path.drive or not urlsplit(url).scheme:
+        url = path.resolve().as_uri()
     resource = _read(urldefrag(url).url, live=live, allow_file=True)
     directory = _file_path(resource.url).parent if urlsplit(resource.url).scheme == "file" else None
     page = Page(_document(resource), _location(resource.url, directory))
